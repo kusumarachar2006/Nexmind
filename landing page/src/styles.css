@@ -1,0 +1,265 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block. Never @import a remote URL; web fonts load via <link>
+ *   in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Accredify AI design system — navy, white and light blue.
+ * All colors are oklch tokens; components only use the semantic utilities below.
+ */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-highlight: var(--highlight);
+  --color-highlight-soft: var(--highlight-soft);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-deep-foreground: var(--navy-deep-foreground);
+  --color-navy-muted: var(--navy-muted);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-soft: var(--status-ok-soft);
+  --color-status-review: var(--status-review);
+  --color-status-review-soft: var(--status-review-soft);
+  --color-status-failed: var(--status-failed);
+  --color-status-failed-soft: var(--status-failed-soft);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-panel: var(--shadow-panel);
+  --shadow-button: var(--shadow-button);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Core palette */
+  --background: oklch(0.995 0.003 240);
+  --foreground: oklch(0.23 0.065 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.065 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23 0.065 262);
+
+  --primary: oklch(0.29 0.095 262); /* navy */
+  --primary-foreground: oklch(0.99 0.004 240);
+  --secondary: oklch(0.965 0.02 240); /* light blue wash */
+  --secondary-foreground: oklch(0.29 0.095 262);
+  --muted: oklch(0.975 0.01 240);
+  --muted-foreground: oklch(0.5 0.04 258);
+  --accent: oklch(0.93 0.045 238); /* light blue */
+  --accent-foreground: oklch(0.32 0.11 258);
+
+  --highlight: oklch(0.6 0.15 248); /* bright blue for emphasis */
+  --highlight-soft: oklch(0.9 0.06 240);
+  --navy-deep: oklch(0.21 0.075 263);
+  --navy-deep-foreground: oklch(0.96 0.015 240);
+  --navy-muted: oklch(0.75 0.04 250);
+  --success: oklch(0.6 0.12 165);
+  --warning: oklch(0.66 0.15 60);
+  --warning-soft: oklch(0.96 0.04 75);
+
+  /* Processing status colors: green / yellow / red */
+  --status-ok: oklch(0.58 0.14 152);
+  --status-ok-soft: oklch(0.96 0.04 152);
+  --status-review: oklch(0.62 0.13 80);
+  --status-review-soft: oklch(0.97 0.06 92);
+  --status-failed: oklch(0.58 0.2 27);
+  --status-failed-soft: oklch(0.965 0.03 27);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.915 0.02 245);
+  --input: oklch(0.915 0.02 245);
+  --ring: oklch(0.6 0.15 248);
+
+  --gradient-hero: linear-gradient(180deg, oklch(0.955 0.03 240) 0%, oklch(0.995 0.003 240) 100%);
+  --shadow-card: 0 1px 2px oklch(0.29 0.095 262 / 0.04), 0 4px 16px -6px oklch(0.29 0.095 262 / 0.08);
+  --shadow-lift: 0 2px 4px oklch(0.29 0.095 262 / 0.05), 0 24px 48px -16px oklch(0.29 0.095 262 / 0.22);
+  --shadow-panel: 0 1px 2px oklch(0.29 0.095 262 / 0.06), 0 30px 60px -24px oklch(0.29 0.095 262 / 0.28);
+  --shadow-button: 0 6px 16px -6px oklch(0.29 0.095 262 / 0.45);
+
+  --chart-1: oklch(0.6 0.15 248);
+  --chart-2: oklch(0.29 0.095 262);
+  --chart-3: oklch(0.75 0.08 240);
+  --chart-4: oklch(0.6 0.12 165);
+  --chart-5: oklch(0.66 0.15 60);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.23 0.065 262);
+  --sidebar-primary: oklch(0.29 0.095 262);
+  --sidebar-primary-foreground: oklch(0.99 0.004 240);
+  --sidebar-accent: oklch(0.965 0.02 240);
+  --sidebar-accent-foreground: oklch(0.29 0.095 262);
+  --sidebar-border: oklch(0.915 0.02 245);
+  --sidebar-ring: oklch(0.6 0.15 248);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+
+/* Subtle lift used by cards across the page */
+@utility card-lift {
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--highlight-soft);
+  }
+}
+
+/* Moving scan line over the document stack in the hero illustration */
+@utility animate-scan {
+  animation: scan 3.2s ease-in-out infinite;
+}
+
+/* Dashed flow between illustration stages */
+@utility flow-line {
+  background-image: linear-gradient(90deg, var(--highlight) 50%, transparent 50%);
+  background-size: 10px 2px;
+  background-repeat: repeat-x;
+  animation: flow 1s linear infinite;
+}
+
+@utility flow-line-vertical {
+  background-image: linear-gradient(180deg, var(--highlight) 50%, transparent 50%);
+  background-size: 2px 10px;
+  background-repeat: repeat-y;
+  animation: flow-y 1s linear infinite;
+}
+
+@utility animate-soft-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    top: 6%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    top: 90%;
+    opacity: 1;
+  }
+  65% {
+    opacity: 0;
+  }
+}
+
+@keyframes flow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 10px 0;
+  }
+}
+
+@keyframes flow-y {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 10px;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.6 0.15 248 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px oklch(0.6 0.15 248 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan,
+  .flow-line,
+  .flow-line-vertical,
+  .animate-soft-pulse {
+    animation: none;
+  }
+}
